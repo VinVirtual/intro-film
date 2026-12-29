@@ -117,7 +117,7 @@ The output for the example, from the machine it was made on:
 19 passed, 0 failed, 1 skipped. Chrome 148.0.7778.167, simulated conditions. Time limits stretched 4 times for a slow test machine.
 ```
 
-`--patience 4` was needed because that machine pauses its browser when it runs hot. It stretches the film's time limits, so the seconds above are longer than a visitor's: normally a film that never arrives is given up after 3 seconds, and the hard limit is the film plus 4 seconds.
+`--patience 4` was needed because that machine pauses its browser when it runs hot. It stretches the film's time limits, so the seconds above are longer than a visitor's: normally a film that never arrives is given up after 3 seconds, and the hard limit is the film plus 4 seconds. On GitHub's test machine all browser tests pass at the normal limits, without `--patience`.
 
 Everything is simulated inside one desktop Chrome: the phone is a window size with touch, and refused autoplay, "no AV1" and the hidden tab are pretended. It shows that the logic holds. It does not show how the film looks on a real phone.
 
