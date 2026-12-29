@@ -1,0 +1,131 @@
+/* intro-film. Without data-film on <html> (no JavaScript, or no film for this visitor) nothing here shows. */
+[data-film]:not(html) {
+  display: none;
+}
+
+html[data-film] [data-film]:not(html) {
+  position: fixed;
+  z-index: var(--film-z, 2147483000);
+  inset: 0;
+  display: block;
+  overflow: clip;
+  contain: strict;
+  container-type: size;
+  color: var(--film-text, #fff);
+  touch-action: pinch-zoom;
+}
+
+/* As big as the picture has to be to cover the window. It is not cropped to the window, so the matched frame can use all of it. */
+[data-film-stage] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * var(--film-ratio));
+  height: max(100cqh, 100cqw / var(--film-ratio));
+  translate: -50% -50%;
+  background-color: var(--film-ground, #111);
+  background-image: var(--film-poster);
+  background-size: 100% 100%;
+}
+
+[data-film-stage] video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+[data-film-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* As wide as the window, so that a button that appears moves nothing. */
+[data-film-controls] {
+  position: absolute;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+[data-film-controls] button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6em 1.1em;
+  border: 0;
+  border-radius: var(--film-radius, 3px);
+  background: var(--film-button, rgb(0 0 0 / 0.72));
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-film-controls] button[hidden] {
+  display: none;
+}
+
+[data-film-controls] button:hover {
+  background: var(--film-button-hover, #000);
+}
+
+[data-film-controls] button:focus-visible {
+  outline: 3px solid var(--film-focus, #fff);
+  outline-offset: 3px;
+}
+
+[data-film-caption],
+[data-film-status] {
+  position: absolute;
+  --up: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  top: 100%;
+  transform: translateY(calc(-100% - var(--up))); /* grows upwards without a layout shift */
+  max-width: min(34rem, 100% - 2rem);
+  margin: 0;
+  padding: 0.5em 0.8em;
+  background: var(--film-button, rgb(0 0 0 / 0.72));
+  border-radius: var(--film-radius, 3px);
+  white-space: pre-line;
+}
+
+[data-film-caption]:empty,
+[data-film-status] {
+  visibility: hidden;
+}
+
+[data-film-holding] [data-film-caption] {
+  visibility: hidden;
+}
+
+/* Only when the wait is long enough to notice. */
+[data-film-holding] [data-film-status] {
+  animation: film-status 0s 0.8s forwards;
+}
+
+@keyframes film-status {
+  to {
+    visibility: visible;
+  }
+}
+
+@container (max-width: 40rem) {
+  [data-film-caption],
+  [data-film-status] {
+    --up: calc(max(1rem, env(safe-area-inset-bottom)) + 3.75rem);
+  }
+}
+
+/* Leaving: the page gets every click at once, and the controls are gone. */
+html[data-film="leaving"] [data-film]:not(html) {
+  pointer-events: none;
+}
+
+html[data-film="leaving"] :is([data-film-controls], [data-film-caption], [data-film-status]) {
+  display: none;
+}

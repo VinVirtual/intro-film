@@ -1,0 +1,128 @@
+{
+  "url": "local folder",
+  "patience": 4,
+  "chrome": "148.0.7778.167",
+  "ok": true,
+  "results": [
+    {
+      "id": "no-js",
+      "title": "Without JavaScript there is no film, only the page",
+      "result": "pass",
+      "detail": "1292 characters of text visible"
+    },
+    {
+      "id": "first-paint",
+      "title": "The film is there in the first frame, and the page is real HTML under it",
+      "result": "pass",
+      "detail": "poster loaded after 29 ms, a tiny copy is in the page itself; h1 \"Made by sun, fixed by water.\" is readable"
+    },
+    {
+      "id": "lcp",
+      "title": "The largest paint is the page's own, and no later than without a film",
+      "result": "pass",
+      "detail": "img at 120 ms; without the film img at 80 ms"
+    },
+    {
+      "id": "shift",
+      "title": "Nothing on the page moves: layout shift 0",
+      "result": "pass",
+      "detail": "0 on desktop and phone, film and handover included"
+    },
+    {
+      "id": "files",
+      "title": "Each screen gets one file, in its shape and the best format it can play",
+      "result": "pass",
+      "detail": "desktop: wide-av1.mp4 1.46 MB, phone: tall-av1.mp4 1.46 MB, no AV1: wide-h264.mp4 1.39 MB"
+    },
+    {
+      "id": "sound",
+      "title": "Silent until the visitor asks for sound",
+      "result": "pass",
+      "detail": "muted; \"Play sound\" turns the sound on, \"Sound off\" turns it off"
+    },
+    {
+      "id": "skip",
+      "title": "Skip works at once: by mouse, touch and keyboard, and before the script has arrived",
+      "result": "pass",
+      "detail": "mouse 13 ms, touch 11 ms, Tab and Enter 3 ms, Escape 12 ms, no script yet 10 ms"
+    },
+    {
+      "id": "handover",
+      "title": "The film plays to its end, hands over, and leaves nothing behind",
+      "result": "pass",
+      "detail": "match; page at its top, focus untouched, no element, style or attribute left"
+    },
+    {
+      "id": "scroll",
+      "title": "Scrolling opens the page instead of being swallowed",
+      "result": "pass",
+      "detail": "the first scroll opens the page at its top"
+    },
+    {
+      "id": "slow-network",
+      "title": "On a slow network the visitor is not kept waiting",
+      "result": "pass",
+      "detail": "a \"3g\" connection gets no film; a film that never arrives is given up after 13.7 s"
+    },
+    {
+      "id": "autoplay",
+      "title": "If autoplay is refused there is a real Play button, then the page",
+      "result": "pass",
+      "detail": "Play starts it; without a press the page opens after 6.1 s"
+    },
+    {
+      "id": "reduced-motion",
+      "title": "Reduced motion: no film",
+      "result": "pass",
+      "detail": "page at once, no film file requested"
+    },
+    {
+      "id": "save-data",
+      "title": "Data saving: no film",
+      "result": "pass",
+      "detail": "page at once, no film file requested"
+    },
+    {
+      "id": "no-storage",
+      "title": "If the visit cannot be remembered: no film",
+      "result": "pass",
+      "detail": "page at once, no film file requested"
+    },
+    {
+      "id": "returning",
+      "title": "A returning visitor goes straight to the page",
+      "result": "pass",
+      "detail": "one short value stored per visitor (1 on this page in all); second visit: no film file requested"
+    },
+    {
+      "id": "film-fails",
+      "title": "A film that cannot be loaded gives way to the page",
+      "result": "pass",
+      "detail": "tried wide-av1.mp4 and wide-h264.mp4, then the page after 2.0 s"
+    },
+    {
+      "id": "never-ready",
+      "title": "A page that never gets ready is shown at the hard limit",
+      "result": "pass",
+      "detail": "holds the last frame, opens the page after 41.8 s (limit 41.6 s)"
+    },
+    {
+      "id": "page-fails",
+      "title": "When the page reports a failure the film leaves at once",
+      "result": "pass",
+      "detail": "gone in the same step"
+    },
+    {
+      "id": "hidden-tab",
+      "title": "In a hidden tab the film waits",
+      "result": "pass",
+      "detail": "paused, then played to its end (hiding is simulated)"
+    },
+    {
+      "id": "csp",
+      "title": "The page's own security policy lets the film run",
+      "result": "skip",
+      "detail": "no policy on this page. If you add one, script-src needs 'sha256-oBX4i/LuxHgRKOte0UpTjtde9EPiIuQ38I6xBORxRDs='"
+    }
+  ]
+}

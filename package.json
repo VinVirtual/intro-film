@@ -1,0 +1,33 @@
+{
+  "name": "intro-film",
+  "version": "0.1.0",
+  "description": "An opening film for a website that plays while the page loads behind it, then hands over to the page.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Lashvin Manimaran",
+  "private": true,
+  "bin": {
+    "intro-film": "cli/main.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./rules": "./src/rules.js",
+    "./machine": "./src/machine.js",
+    "./intro-film.css": "./src/intro-film.css"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node cli/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser/run.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/hedvig-letters-sans": "6.0.0",
+    "@fontsource/hedvig-letters-serif": "6.0.0",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "playwright-core": "1.66.1"
+  }
+}

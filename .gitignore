@@ -1,0 +1,7 @@
+node_modules/
+.scratch/
+.venv/
+frames/
+*.log
+.DS_Store
+examples/orrin-quay/film/master.mp4
