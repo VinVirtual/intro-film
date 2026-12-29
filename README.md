@@ -144,7 +144,7 @@ One square master of 1920x1920 gives both shapes:
 | tall, 1080x1920, AV1 | 1.46 MB | 38 |
 | tall, 1080x1920, H.264 | 1.39 MB | 31 |
 
-Make it again, with the film rendered in headless Chrome (about ten minutes here, without a graphics chip):
+Make it again, with the film rendered in headless Chrome (about ten minutes here, drawn by the processor):
 
 ```bash
 cd examples/orrin-quay
